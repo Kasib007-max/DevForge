@@ -110,6 +110,22 @@ class LoadConfigTests(unittest.TestCase):
                 environ={"APP__SERVCE__PORT": "9000"},
             )
 
+    def test_rejects_conflicting_parent_and_child_environment_overrides(self) -> None:
+        self.write_json({})
+        with self.assertRaisesRegex(ConfigError, "conflict"):
+            load_config(
+                self.path, defaults=self.defaults, env_prefix="APP",
+                environ={
+                    "APP__SERVICE": "false",
+                    "APP__SERVICE__PORT": "9000",
+                },
+            )
+
+    def test_rejects_ambiguous_default_keys(self) -> None:
+        self.write_json({})
+        with self.assertRaisesRegex(ConfigError, "differ only by case"):
+            load_config(self.path, defaults={"mode": "safe", "MODE": "fast"})
+
     def test_rejects_environment_type_mismatch(self) -> None:
         self.write_json({})
         with self.assertRaisesRegex(ConfigError, "must be int"):
