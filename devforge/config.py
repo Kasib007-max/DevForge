@@ -138,6 +138,10 @@ def _environment_overrides(
 
             is_last = position == len(parts) - 1
             if is_last:
+                if isinstance(current_result.get(matching_key), dict):
+                    raise ConfigError(
+                        f"environment variables conflict at key {matching_key!r}"
+                    )
                 try:
                     parsed_value = json.loads(raw_value)
                 except json.JSONDecodeError:
@@ -145,6 +149,14 @@ def _environment_overrides(
                 current_result[matching_key] = parsed_value
                 continue
 
+            existing_override = current_result.get(matching_key)
+            if (
+                matching_key in current_result
+                and not isinstance(existing_override, dict)
+            ):
+                raise ConfigError(
+                    f"environment variables conflict at key {matching_key!r}"
+                )
             nested_defaults = current_defaults[matching_key]
             if not isinstance(nested_defaults, Mapping):
                 dotted = ".".join(parts[: position + 1])
