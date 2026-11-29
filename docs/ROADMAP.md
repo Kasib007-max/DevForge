@@ -19,7 +19,7 @@ This roadmap is a guide, not a promise that every item will be implemented in on
 ## Phase 3 — Developer utilities
 - [x] Structured logging helpers
 - [x] Configuration loading and validation
-- [ ] File inventory and duplicate detection
+- [x] File inventory and duplicate detection
 - [ ] Safe batch file operations with dry-run mode
 - [ ] JSON and CSV inspection tools
 
