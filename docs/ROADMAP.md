@@ -20,7 +20,7 @@ This roadmap is a guide, not a promise that every item will be implemented in on
 - [x] Structured logging helpers
 - [x] Configuration loading and validation
 - [x] File inventory and duplicate detection
-- [ ] Safe batch file operations with dry-run mode
+- [x] Safe batch file operations with dry-run mode
 - [ ] JSON and CSV inspection tools
 
 ## Phase 4 — Quality and delivery
