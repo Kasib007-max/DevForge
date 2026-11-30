@@ -31,7 +31,7 @@ DevForge is a hands-on software engineering workspace focused on implementing us
 - [x] Structured logging helpers
 - [x] Configuration loading and validation
 - [x] File inventory and duplicate detection
-- [ ] Safe batch file operations with dry-run mode
+- [x] Safe batch file operations with dry-run mode
 - [ ] JSON and CSV inspection tools
 
 See [the roadmap](docs/ROADMAP.md) for the complete development plan.
@@ -46,8 +46,10 @@ python -m devforge --help
 Structured logging is available through `from devforge import configure_logging`.
 Configuration loading is available through `from devforge import load_config, ConfigError`.
 Directory inventory is available through `from devforge import scan_directory`.
+Safe file moves are available through `from devforge import FileBatch`.
 See the [logging guide](docs/LOGGING.md), [configuration guide](docs/CONFIGURATION.md),
-and [file inventory guide](docs/FILE_INVENTORY.md) for examples.
+[file inventory guide](docs/FILE_INVENTORY.md), and
+[safe file operations guide](docs/FILE_OPERATIONS.md) for examples.
 
 No third-party dependencies are required for the current features.
 
