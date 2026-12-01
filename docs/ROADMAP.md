@@ -21,7 +21,7 @@ This roadmap is a guide, not a promise that every item will be implemented in on
 - [x] Configuration loading and validation
 - [x] File inventory and duplicate detection
 - [x] Safe batch file operations with dry-run mode
-- [ ] JSON and CSV inspection tools
+- [x] JSON and CSV inspection tools
 
 ## Phase 4 — Quality and delivery
 - [ ] Continuous integration on pull requests

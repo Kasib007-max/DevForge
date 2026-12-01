@@ -11,7 +11,7 @@ DevForge is a hands-on software engineering workspace focused on implementing us
 | Algorithms | Sorting, searching, complexity analysis, and reusable implementations |
 | Data structures | Stacks, queues, linked lists, hash maps, trees, heaps, and priority queues |
 | Python utilities | Automation scripts, file processing, and validation |
-| Developer tooling | Structured JSON logging, configuration, testing, and clean project structure |
+| Developer tooling | Structured logging, configuration, file inspection, and safe operations |
 | Engineering practice | Documentation, test coverage, and maintainable code |
 
 ## Current progress
@@ -20,48 +20,52 @@ DevForge is a hands-on software engineering workspace focused on implementing us
 
 **Phase 2 — Data structures: complete**
 
-- [x] Stack and queue abstractions
-- [x] Singly and doubly linked lists
-- [x] Hash map with collision handling
-- [x] Binary search tree and traversal algorithms
-- [x] Heap and priority queue
-
-**Phase 3 — Developer utilities: in progress**
+**Phase 3 — Developer utilities: complete**
 
 - [x] Structured logging helpers
 - [x] Configuration loading and validation
 - [x] File inventory and duplicate detection
 - [x] Safe batch file operations with dry-run mode
-- [ ] JSON and CSV inspection tools
+- [x] JSON and CSV inspection tools
 
-See [the roadmap](docs/ROADMAP.md) for the complete development plan.
+**Phase 4 — Quality and delivery: next**
+
+See the roadmap in docs/ROADMAP.md for the complete development plan.
 
 ## Quick start
 
-```bash
-python -m unittest discover -s tests -v
-python -m devforge --help
-```
+Run the test suite from the repository root:
 
-Structured logging is available through `from devforge import configure_logging`.
-Configuration loading is available through `from devforge import load_config, ConfigError`.
-Directory inventory is available through `from devforge import scan_directory`.
-Safe file moves are available through `from devforge import FileBatch`.
-See the [logging guide](docs/LOGGING.md), [configuration guide](docs/CONFIGURATION.md),
-[file inventory guide](docs/FILE_INVENTORY.md), and
-[safe file operations guide](docs/FILE_OPERATIONS.md) for examples.
+    python -m unittest discover -s tests -v
 
-No third-party dependencies are required for the current features.
+Show the command-line help after installing the project:
+
+    devforge --help
+
+Inspect a JSON document or CSV file:
+
+    devforge inspect-json sample.json
+    devforge inspect-csv sample.csv
+
+The same tools are available from Python:
+
+    from devforge import inspect_csv, inspect_json
+
+    json_report = inspect_json("sample.json")
+    csv_report = inspect_csv("sample.csv")
+
+See the guides in docs/ for logging, configuration, file inventory, safe file
+operations, and JSON/CSV inspection examples.
+
+No third-party runtime dependencies are required.
 
 ## Repository layout
 
-```text
-DevForge/
-├── devforge/          # Algorithms, data structures, validation, and utilities
-├── tests/             # Automated unit tests
-├── docs/              # Design notes, roadmap, and usage guides
-└── README.md
-```
+    DevForge/
+    ├── devforge/          # Algorithms, data structures, validation, utilities, and CLI
+    ├── tests/             # Automated unit tests
+    ├── docs/              # Design notes, roadmap, and usage guides
+    └── README.md
 
 ## Development principles
 
