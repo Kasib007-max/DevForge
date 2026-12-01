@@ -108,6 +108,10 @@ class InspectCsvTests(InspectionTestCase):
         self.assertEqual(report.row_count, 0)
         self.assertEqual([column.inferred_type for column in report.columns], ["empty", "empty"])
 
+    def test_does_not_treat_unicode_superscripts_as_integers(self) -> None:
+        report = inspect_csv(self.write("unicode.csv", "value\n²\n"))
+        self.assertEqual(report.columns[0].inferred_type, "text")
+
     def test_supports_custom_delimiter(self) -> None:
         report = inspect_csv(self.write("data.tsv", "name\tcount\nA\t2\n"), delimiter="\t")
         self.assertEqual(report.row_count, 1)

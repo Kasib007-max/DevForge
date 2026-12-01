@@ -174,7 +174,11 @@ def _classify_cell(value: str) -> str:
     token = value.strip()
     if token.casefold() in {"true", "false"}:
         return "boolean"
-    if token.lstrip("+-").isdigit():
+    try:
+        int(token, 10)
+    except ValueError:
+        pass
+    else:
         return "integer"
     try:
         number = float(token)
