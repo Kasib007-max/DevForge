@@ -2,6 +2,8 @@
 
 **A practical, evolving developer toolkit built from fundamentals to production-minded engineering.**
 
+[![CI](https://github.com/Kasib007-max/DevForge/actions/workflows/ci.yml/badge.svg)](https://github.com/Kasib007-max/DevForge/actions/workflows/ci.yml)
+
 DevForge is a hands-on software engineering workspace focused on implementing useful tools, core computer science concepts, and reliable development practices. The goal is to build real, tested features—not collect disconnected snippets.
 
 ## Project tracks
@@ -28,9 +30,16 @@ DevForge is a hands-on software engineering workspace focused on implementing us
 - [x] Safe batch file operations with dry-run mode
 - [x] JSON and CSV inspection tools
 
-**Phase 4 — Quality and delivery: next**
+**Phase 4 — Quality and delivery: in progress**
 
-See the roadmap in docs/ROADMAP.md for the complete development plan.
+- [x] Continuous integration on pull requests
+- [ ] Static checks and formatting
+- [ ] Coverage reporting
+- [ ] Versioned releases and change log
+- [ ] Usage examples and performance notes
+
+See [the roadmap](docs/ROADMAP.md) for the complete development plan and
+[the CI guide](docs/CI.md) for workflow behavior and local commands.
 
 ## Quick start
 
@@ -55,13 +64,14 @@ The same tools are available from Python:
     csv_report = inspect_csv("sample.csv")
 
 See the guides in docs/ for logging, configuration, file inventory, safe file
-operations, and JSON/CSV inspection examples.
+operations, JSON/CSV inspection, and continuous integration examples.
 
 No third-party runtime dependencies are required.
 
 ## Repository layout
 
     DevForge/
+    ├── .github/workflows/ # Automated checks for pushes and pull requests
     ├── devforge/          # Algorithms, data structures, validation, utilities, and CLI
     ├── tests/             # Automated unit tests
     ├── docs/              # Design notes, roadmap, and usage guides
