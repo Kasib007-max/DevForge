@@ -24,7 +24,7 @@ This roadmap is a guide, not a promise that every item will be implemented in on
 - [x] JSON and CSV inspection tools
 
 ## Phase 4 — Quality and delivery
-- [ ] Continuous integration on pull requests
+- [x] Continuous integration on pull requests
 - [ ] Static checks and formatting
 - [ ] Coverage reporting
 - [ ] Versioned releases and change log
