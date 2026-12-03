@@ -12,8 +12,18 @@ license = { text = "MIT" }
 authors = [{ name = "Kasib Javeed Pasha" }]
 dependencies = []
 
+[project.optional-dependencies]
+dev = ["ruff>=0.14,<1"]
+
 [project.scripts]
 devforge = "devforge.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["devforge*"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
