@@ -25,7 +25,7 @@ This roadmap is a guide, not a promise that every item will be implemented in on
 
 ## Phase 4 — Quality and delivery
 - [x] Continuous integration on pull requests
-- [ ] Static checks and formatting
+- [x] Static checks and formatting
 - [ ] Coverage reporting
 - [ ] Versioned releases and change log
 - [ ] Usage examples and performance notes
