@@ -33,7 +33,7 @@ DevForge is a hands-on software engineering workspace focused on implementing us
 **Phase 4 — Quality and delivery: in progress**
 
 - [x] Continuous integration on pull requests
-- [x] Static checks and formatting
+- [ ] Static checks and formatting (Ruff linting is active; legacy formatter cleanup remains)
 - [ ] Coverage reporting
 - [ ] Versioned releases and change log
 - [ ] Usage examples and performance notes
