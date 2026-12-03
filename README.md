@@ -14,7 +14,7 @@ DevForge is a hands-on software engineering workspace focused on implementing us
 | Data structures | Stacks, queues, linked lists, hash maps, trees, heaps, and priority queues |
 | Python utilities | Automation scripts, file processing, and validation |
 | Developer tooling | Structured logging, configuration, file inspection, and safe operations |
-| Engineering practice | Documentation, test coverage, and maintainable code |
+| Engineering practice | Documentation, automated tests, linting, formatting, and maintainable releases |
 
 ## Current progress
 
@@ -33,13 +33,13 @@ DevForge is a hands-on software engineering workspace focused on implementing us
 **Phase 4 — Quality and delivery: in progress**
 
 - [x] Continuous integration on pull requests
-- [ ] Static checks and formatting
+- [x] Static checks and formatting
 - [ ] Coverage reporting
 - [ ] Versioned releases and change log
 - [ ] Usage examples and performance notes
 
 See [the roadmap](docs/ROADMAP.md) for the complete development plan and
-[the CI guide](docs/CI.md) for workflow behavior and local commands.
+[the CI and code-quality guide](docs/CI.md) for workflow behavior and local commands.
 
 ## Quick start
 
@@ -63,15 +63,24 @@ The same tools are available from Python:
     json_report = inspect_json("sample.json")
     csv_report = inspect_csv("sample.csv")
 
-See the guides in docs/ for logging, configuration, file inventory, safe file
-operations, JSON/CSV inspection, and continuous integration examples.
+### Run development quality checks
 
-No third-party runtime dependencies are required.
+Install the optional development tools and run lint and formatting checks:
+
+    python -m pip install -e ".[dev]"
+    ruff check .
+    ruff format --check .
+
+To apply Ruff's formatting locally, use `ruff format .`, review the diff, and
+rerun both checks before committing.
+
+The test suite and runtime package use only the Python standard library. Ruff
+is an optional development dependency and is not installed for normal users.
 
 ## Repository layout
 
     DevForge/
-    ├── .github/workflows/ # Automated checks for pushes and pull requests
+    ├── .github/workflows/ # Automated quality checks and test matrix
     ├── devforge/          # Algorithms, data structures, validation, utilities, and CLI
     ├── tests/             # Automated unit tests
     ├── docs/              # Design notes, roadmap, and usage guides
@@ -84,6 +93,7 @@ No third-party runtime dependencies are required.
 3. Add tests alongside new behavior.
 4. Explain algorithmic complexity where relevant.
 5. Keep each change focused and documented.
+6. Run the same lint, formatting, and test checks locally that CI runs.
 
 ## Status
 
