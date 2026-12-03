@@ -25,10 +25,15 @@ This roadmap is a guide, not a promise that every item will be implemented in on
 
 ## Phase 4 — Quality and delivery
 - [x] Continuous integration on pull requests
-- [x] Static checks and formatting
+- [ ] Static checks and formatting
 - [ ] Coverage reporting
 - [ ] Versioned releases and change log
 - [ ] Usage examples and performance notes
+
+The static-check milestone is in progress: Ruff linting is enforced, and
+format checking covers files outside the explicitly documented legacy
+formatter exclusions. Complete the formatting cleanup before checking this
+item off.
 
 ## Definition of done
 
