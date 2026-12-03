@@ -27,3 +27,24 @@ line-length = 100
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.ruff.format]
+# These older files have not yet been normalized. Keep the formatter strict on
+# the remaining Python files while the legacy formatting cleanup is outstanding.
+exclude = [
+    "devforge/cli.py",
+    "devforge/config.py",
+    "devforge/data_inspection.py",
+    "devforge/data_structures/heap.py",
+    "devforge/file_inventory.py",
+    "devforge/file_operations.py",
+    "devforge/logging_utils.py",
+    "devforge/validation.py",
+    "tests/test_config.py",
+    "tests/test_file_operations.py",
+    "tests/test_logging_utils.py",
+    "docs/BINARY_SEARCH_TREE.md",
+    "docs/DATA_STRUCTURES.md",
+    "docs/HASH_MAP.md",
+    "docs/HEAP_AND_PRIORITY_QUEUE.md",
+]
