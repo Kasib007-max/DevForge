@@ -22,7 +22,14 @@ The project configuration lives in `pyproject.toml`:
 - The maximum line length is 100 characters.
 - Lint rules cover common Python errors, unused imports and names, and import
   ordering.
-- The formatter check ensures Python files already match Ruff's formatting.
+- Ruff formatting is checked in CI for files not listed in the temporary
+  formatter exclusion list.
+
+The initial formatting audit found 11 older Python files and four Markdown
+documents with fenced Python examples that need normalization. Those paths
+are explicitly excluded from the formatter check for now; they are not
+silently treated as formatted. The roadmap item remains open until that
+cleanup is complete. New and already-normalized Python files remain covered.
 
 Run the same checks locally:
 
