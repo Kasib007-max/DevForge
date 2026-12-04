@@ -26,7 +26,7 @@ This roadmap is a guide, not a promise that every item will be implemented in on
 ## Phase 4 — Quality and delivery
 - [x] Continuous integration on pull requests
 - [ ] Static checks and formatting
-- [ ] Coverage reporting
+- [x] Coverage reporting
 - [ ] Versioned releases and change log
 - [ ] Usage examples and performance notes
 
@@ -34,6 +34,10 @@ The static-check milestone is in progress: Ruff linting is enforced, and
 format checking covers files outside the explicitly documented legacy
 formatter exclusions. Complete the formatting cleanup before checking this
 item off.
+
+Coverage is collected by a dedicated Python 3.13 CI job and published as a
+14-day workflow artifact. It is currently informational; establish a
+defensible coverage baseline before introducing a minimum threshold.
 
 ## Definition of done
 
