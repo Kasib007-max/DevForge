@@ -13,7 +13,7 @@ authors = [{ name = "Kasib Javeed Pasha" }]
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["ruff>=0.14,<1"]
+dev = ["ruff>=0.14,<1", "coverage>=7.6,<8"]
 
 [project.scripts]
 devforge = "devforge.cli:main"
