@@ -14,7 +14,7 @@ DevForge is a hands-on software engineering workspace focused on implementing us
 | Data structures | Stacks, queues, linked lists, hash maps, trees, heaps, and priority queues |
 | Python utilities | Automation scripts, file processing, and validation |
 | Developer tooling | Structured logging, configuration, file inspection, and safe operations |
-| Engineering practice | Documentation, automated tests, linting, formatting, and maintainable releases |
+| Engineering practice | Documentation, automated tests, linting, formatting, coverage, and maintainable releases |
 
 ## Current progress
 
@@ -34,12 +34,14 @@ DevForge is a hands-on software engineering workspace focused on implementing us
 
 - [x] Continuous integration on pull requests
 - [ ] Static checks and formatting (Ruff linting is active; legacy formatter cleanup remains)
-- [ ] Coverage reporting
+- [x] Coverage reporting
 - [ ] Versioned releases and change log
 - [ ] Usage examples and performance notes
 
-See [the roadmap](docs/ROADMAP.md) for the complete development plan and
-[the CI and code-quality guide](docs/CI.md) for workflow behavior and local commands.
+See [the roadmap](docs/ROADMAP.md) for the complete development plan,
+[the CI and code-quality guide](docs/CI.md) for workflow behavior and local
+commands, and [the coverage guide](docs/COVERAGE.md) for generating and
+downloading test coverage reports.
 
 ## Quick start
 
@@ -65,22 +67,26 @@ The same tools are available from Python:
 
 ### Run development quality checks
 
-Install the optional development tools and run lint and formatting checks:
+Install the optional development tools and run lint, formatting, and coverage
+checks:
 
     python -m pip install -e ".[dev]"
     ruff check .
     ruff format --check .
+    coverage run -m unittest discover -s tests -v
+    coverage report --show-missing
 
-To apply Ruff's formatting locally, use `ruff format .`, review the diff, and
-rerun both checks before committing.
+The CI workflow also publishes a downloadable `coverage.xml` artifact for
+each run. See [docs/COVERAGE.md](docs/COVERAGE.md) for details.
 
 The test suite and runtime package use only the Python standard library. Ruff
-is an optional development dependency and is not installed for normal users.
+and coverage.py are optional development dependencies and are not installed
+for normal users.
 
 ## Repository layout
 
     DevForge/
-    ├── .github/workflows/ # Automated quality checks and test matrix
+    ├── .github/workflows/ # Automated quality checks, tests, and coverage
     ├── devforge/          # Algorithms, data structures, validation, utilities, and CLI
     ├── tests/             # Automated unit tests
     ├── docs/              # Design notes, roadmap, and usage guides
