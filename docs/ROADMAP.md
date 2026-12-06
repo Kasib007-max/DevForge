@@ -27,7 +27,7 @@ This roadmap is a guide, not a promise that every item will be implemented in on
 - [x] Continuous integration on pull requests
 - [ ] Static checks and formatting
 - [x] Coverage reporting
-- [ ] Versioned releases and change log
+- [x] Versioned releases and change log
 - [ ] Usage examples and performance notes
 
 The static-check milestone is in progress: Ruff linting is enforced, and
@@ -38,6 +38,11 @@ item off.
 Coverage is collected by a dedicated Python 3.13 CI job and published as a
 14-day workflow artifact. It is currently informational; establish a
 defensible coverage baseline before introducing a minimum threshold.
+
+The release workflow runs for version tags (v*), verifies that the tag matches
+the package version in pyproject.toml, builds a source distribution and wheel,
+and publishes both as GitHub Release assets. CHANGELOG.md tracks unreleased
+and published changes; see docs/RELEASING.md for the release checklist.
 
 ## Definition of done
 
