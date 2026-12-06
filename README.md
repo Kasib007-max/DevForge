@@ -35,13 +35,14 @@ DevForge is a hands-on software engineering workspace focused on implementing us
 - [x] Continuous integration on pull requests
 - [ ] Static checks and formatting (Ruff linting is active; legacy formatter cleanup remains)
 - [x] Coverage reporting
-- [ ] Versioned releases and change log
+- [x] Versioned release workflow and changelog
 - [ ] Usage examples and performance notes
 
 See [the roadmap](docs/ROADMAP.md) for the complete development plan,
 [the CI and code-quality guide](docs/CI.md) for workflow behavior and local
-commands, and [the coverage guide](docs/COVERAGE.md) for generating and
-downloading test coverage reports.
+commands, [the coverage guide](docs/COVERAGE.md) for coverage reports, and
+[the release guide](docs/RELEASING.md) for preparing tagged releases.
+The [changelog](CHANGELOG.md) tracks user-visible changes.
 
 ## Quick start
 
@@ -76,8 +77,8 @@ checks:
     coverage run -m unittest discover -s tests -v
     coverage report --show-missing
 
-The CI workflow also publishes a downloadable `coverage.xml` artifact for
-each run. See [docs/COVERAGE.md](docs/COVERAGE.md) for details.
+The CI workflow also publishes a downloadable coverage.xml artifact for
+each run. See docs/COVERAGE.md for details.
 
 The test suite and runtime package use only the Python standard library. Ruff
 and coverage.py are optional development dependencies and are not installed
@@ -86,10 +87,11 @@ for normal users.
 ## Repository layout
 
     DevForge/
-    ├── .github/workflows/ # Automated quality checks, tests, and coverage
+    ├── .github/workflows/ # Automated quality, test, and release workflows
     ├── devforge/          # Algorithms, data structures, validation, utilities, and CLI
     ├── tests/             # Automated unit tests
     ├── docs/              # Design notes, roadmap, and usage guides
+    ├── CHANGELOG.md        # User-visible project history
     └── README.md
 
 ## Development principles
