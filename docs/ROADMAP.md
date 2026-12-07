@@ -28,7 +28,7 @@ This roadmap is a guide, not a promise that every item will be implemented in on
 - [ ] Static checks and formatting
 - [x] Coverage reporting
 - [x] Versioned releases and change log
-- [ ] Usage examples and performance notes
+- [x] Usage examples and performance notes
 
 The static-check milestone is in progress: Ruff linting is enforced, and
 format checking covers files outside the explicitly documented legacy
@@ -43,6 +43,11 @@ The release workflow runs for version tags (v*), verifies that the tag matches
 the package version in pyproject.toml, builds a source distribution and wheel,
 and publishes both as GitHub Release assets. CHANGELOG.md tracks unreleased
 and published changes; see docs/RELEASING.md for the release checklist.
+
+Practical end-to-end examples and a performance reference for the main
+algorithms and file/data utilities are available in docs/WORKFLOWS.md. The
+guide includes safety notes for file operations and distinguishes streaming
+CSV inspection from in-memory JSON parsing.
 
 ## Definition of done
 
