@@ -36,13 +36,14 @@ DevForge is a hands-on software engineering workspace focused on implementing us
 - [ ] Static checks and formatting (Ruff linting is active; legacy formatter cleanup remains)
 - [x] Coverage reporting
 - [x] Versioned release workflow and changelog
-- [ ] Usage examples and performance notes
+- [x] Practical usage workflows and performance notes
 
 See [the roadmap](docs/ROADMAP.md) for the complete development plan,
-[the CI and code-quality guide](docs/CI.md) for workflow behavior and local
-commands, [the coverage guide](docs/COVERAGE.md) for coverage reports, and
-[the release guide](docs/RELEASING.md) for preparing tagged releases.
-The [changelog](CHANGELOG.md) tracks user-visible changes.
+[practical workflows and performance notes](docs/WORKFLOWS.md) for integrated
+examples, [the CI and code-quality guide](docs/CI.md) for workflow behavior
+and local commands, [the coverage guide](docs/COVERAGE.md) for coverage
+reports, and [the release guide](docs/RELEASING.md) for preparing tagged
+releases. The [changelog](CHANGELOG.md) tracks user-visible changes.
 
 ## Quick start
 
@@ -65,6 +66,9 @@ The same tools are available from Python:
 
     json_report = inspect_json("sample.json")
     csv_report = inspect_csv("sample.csv")
+
+For integrated examples combining configuration, logging, file inspection,
+and safe batch operations, see [Practical Workflows](docs/WORKFLOWS.md).
 
 ### Run development quality checks
 
