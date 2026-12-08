@@ -30,10 +30,7 @@ if csv_path.is_file():
     profile = inspect_csv(csv_path)
     print(f"{profile.row_count} rows, {len(profile.headers)} columns")
     for column in profile.columns:
-        print(
-            f"{column.name}: {column.inferred_type}; "
-            f"{column.missing_values} missing"
-        )
+        print(f"{column.name}: {column.inferred_type}; {column.missing_values} missing")
 ```
 
 Both operations are read-only. Inventory hashing reads file content in chunks;
